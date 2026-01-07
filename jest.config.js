@@ -25,6 +25,10 @@ const customJestConfig = {
     '!src/**/*.stories.{ts,tsx}',
     '!src/**/index.ts',
   ],
+  // Transform ESM modules that Jest can't handle
+  transformIgnorePatterns: [
+    'node_modules/(?!(uuid)/)',
+  ],
 }
 
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
